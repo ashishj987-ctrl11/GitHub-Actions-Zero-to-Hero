@@ -45,10 +45,7 @@ jobs:
         run: |
           mkdir -p ~/.kube
           echo "${{ secrets.KUBECONFIG }}" | base64 -d > ~/.kube/config
-
+          
       - name: Apply manifests
         run: kubectl apply -f kubernetes/
-          kubeconfig: ${{ secrets.KUBECONFIG }}
-
-      - name: Apply manifests
-        run: kubectl apply -f kubernetes/
+        
