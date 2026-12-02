@@ -34,16 +34,21 @@ jobs:
             -Dsonar.organization=ashishj987-ctrl11
             -Dsonar.projectKey=ashishj987-ctrl11_GitHub-Actions-Zero-to-Hero
 
-  deploy:
+    deploy:
     needs: build
     runs-on: self-hosted
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Deploy to K8s
-        uses: stefanzweifel/kube-config-action@v1
-        with:
+      - name: Configure kubeconfig
+        run: |
+          mkdir -p ~/.kube
+          echo "${{ secrets.KUBECONFIG }}" | base64 -d > ~/.kube/config
+
+      - name: Apply manifests
+        run: kubectl apply -f kubernetes/
+
           kubeconfig: ${{ secrets.KUBECONFIG }}
 
       - name: Apply manifests
