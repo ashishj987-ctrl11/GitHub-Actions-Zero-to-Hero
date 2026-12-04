@@ -10,7 +10,7 @@ env:
 
 jobs:
   deploy:
-    runs-on: kubernets
+    runs-on: kubernetes
     steps:
     - name: Checkout code
       uses: actions/checkout@v2
